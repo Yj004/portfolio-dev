@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --google-blue: #1a73e8;
+  --google-blue-hover: #1765cc;
+  --google-blue-light: #e8f0fe;
+  --google-red: #ea4335;
+  --google-yellow: #fbbc04;
+  --google-green: #34a853;
+  --surface: #ffffff;
+  --surface-variant: #f8f9fa;
+  --outline: #dadce0;
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --text-tertiary: #80868b;
+  --shadow-1: 0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --shadow-2: 0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 2px 6px 2px rgba(60, 64, 67, 0.15);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-google-blue: var(--google-blue);
+  --color-google-blue-hover: var(--google-blue-hover);
+  --color-google-blue-light: var(--google-blue-light);
+  --color-google-red: var(--google-red);
+  --color-google-yellow: var(--google-yellow);
+  --color-google-green: var(--google-green);
+  --color-surface: var(--surface);
+  --color-surface-variant: var(--surface-variant);
+  --color-outline: var(--outline);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --font-sans: var(--font-inter);
+  --font-logo: var(--font-outfit);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Google Sans", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Google-style multicolor wordmark for "Yashjeet" */
+.google-wordmark {
+  font-family: var(--font-outfit), "Product Sans", "Google Sans", Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+.google-wordmark-lg {
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.google-wordmark-sm {
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.google-wordmark-letter {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.google-wordmark-lg .google-wordmark-letter {
+  margin-right: -0.02em;
+}
+
+.google-wordmark-sm .google-wordmark-letter {
+  margin-right: -0.03em;
+}
+
+::selection {
+  background: var(--google-blue-light);
+  color: var(--google-blue);
+}
+
+.google-shadow-1 {
+  box-shadow: var(--shadow-1);
+}
+
+.google-shadow-2 {
+  box-shadow: var(--shadow-2);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.google-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--google-blue);
+  color: white;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.google-btn-primary:hover {
+  background: var(--google-blue-hover);
+  box-shadow: var(--shadow-1);
+}
+
+.google-btn-outlined {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: transparent;
+  color: var(--google-blue);
+  border: 1px solid var(--outline);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.google-btn-outlined:hover {
+  background: var(--google-blue-light);
+  border-color: var(--google-blue);
 }
