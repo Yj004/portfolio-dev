@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import { SearchResultsPage } from "@/components/SearchResultsPage";
 
+// Avoid static caching of query results in production
+export const dynamic = "force-dynamic";
+
 function SearchFallback() {
   return (
     <div className="min-h-screen bg-white flex items-center justify-center">

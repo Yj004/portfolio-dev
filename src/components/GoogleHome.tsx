@@ -54,7 +54,7 @@ export function GoogleHome() {
           </span>
         )}
         <GoogleLogo size="large" className="mb-8" />
-        <SearchBar autoFocus />
+        <SearchBar key="home-search" autoFocus variant="home" />
 
         <div className="mt-10 w-full max-w-[584px]">
           <p className="text-xs text-[#70757a] mb-3 text-center">Try searching for</p>
@@ -63,7 +63,10 @@ export function GoogleHome() {
               <button
                 key={term}
                 type="button"
-                onClick={() => router.push(`/search?q=${encodeURIComponent(term)}`)}
+                onClick={() => {
+                  router.push(`/search?q=${encodeURIComponent(term)}`);
+                  router.refresh();
+                }}
                 className="text-xs px-3 py-1.5 rounded-full border border-[#dfe1e5] text-[#1a73e8] hover:bg-[#e8f0fe] hover:border-[#d2e3fc] transition-colors cursor-pointer"
               >
                 {term}

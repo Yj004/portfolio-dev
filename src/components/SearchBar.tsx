@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Clock, Mic, Search, X } from "lucide-react";
 import { getAutocompleteSuggestions } from "@/lib/autocomplete";
 import { addToSearchHistory, getSearchHistory } from "@/lib/search-history";
@@ -18,6 +18,7 @@ export function SearchBar({
   variant = "home",
 }: SearchBarProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(defaultValue);
@@ -25,9 +26,32 @@ export function SearchBar({
   const [history, setHistory] = useState<string[]>([]);
   const [activeIndex, setActiveIndex] = useState(-1);
 
+  // Keep input in sync with URL / parent (fixes stale value after back nav)
   useEffect(() => {
     setQuery(defaultValue);
   }, [defaultValue]);
+
+  // Home: always clear when returning to "/"
+  useEffect(() => {
+    if (variant === "home" && pathname === "/") {
+      setQuery("");
+      setOpen(false);
+      setActiveIndex(-1);
+    }
+  }, [pathname, variant]);
+
+  // Fix browser back-forward cache restoring an old input value
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setQuery(variant === "home" ? "" : defaultValue);
+        setOpen(false);
+        setActiveIndex(-1);
+      }
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, [defaultValue, variant]);
 
   const suggestions = query.trim()
     ? getAutocompleteSuggestions(query)
@@ -52,8 +76,19 @@ export function SearchBar({
     }
 
     addToSearchHistory(trimmed);
-    router.push(`/search?q=${encodeURIComponent(trimmed)}`);
+    const href = `/search?q=${encodeURIComponent(trimmed)}`;
+
+    // Same route + new query: replace + refresh so production doesn't keep old results
+    if (pathname === "/search") {
+      router.replace(href);
+      router.refresh();
+    } else {
+      router.push(href);
+    }
   };
+
+  const currentInputValue = () =>
+    inputRef.current?.value ?? query;
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -61,7 +96,8 @@ export function SearchBar({
       pickSuggestion(suggestions[activeIndex]);
       return;
     }
-    navigate(query);
+    // Read from DOM so we never submit a stale React state value
+    navigate(currentInputValue());
   };
 
   const pickSuggestion = (s: string) => {
@@ -121,7 +157,7 @@ export function SearchBar({
           <Search size={20} className="shrink-0 text-[#9aa0a6]" aria-hidden />
           <input
             ref={inputRef}
-            type="search"
+            type="text"
             name="q"
             value={query}
             onChange={(e) => {
@@ -164,7 +200,7 @@ export function SearchBar({
             type="button"
             className="p-1 rounded-full hover:bg-[#f1f3f4] text-[#4285f4] hidden sm:flex cursor-pointer"
             aria-label="Search"
-            onClick={() => navigate(query)}
+            onClick={() => navigate(currentInputValue())}
           >
             <Mic size={20} />
           </button>
@@ -180,7 +216,7 @@ export function SearchBar({
             </button>
             <button
               type="button"
-              onClick={() => navigate(query, true)}
+              onClick={() => navigate(currentInputValue(), true)}
               className="px-5 py-2.5 text-sm text-[#3c4043] bg-[#f8f9fa] border border-transparent rounded hover:border-[#dadce0] hover:shadow-sm cursor-pointer"
             >
               I&apos;m Feeling Lucky
