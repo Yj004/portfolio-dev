@@ -1,5 +1,14 @@
 import { Suspense } from "react";
 import { ResultDetailPage } from "@/components/ResultDetailPage";
+import { getAllResultIds } from "@/lib/search";
+
+export function generateStaticParams() {
+  return getAllResultIds().map((id) => ({ id }));
+}
+
+// Pre-render all known result pages so production does not need a dynamic server function
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
 function DetailFallback() {
   return (

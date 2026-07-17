@@ -576,6 +576,10 @@ export function getResultById(id: string): ResultDetail | null {
   return resultDetails[id] ?? null;
 }
 
+export function getAllResultIds(): string[] {
+  return Object.keys(resultDetails);
+}
+
 export function getSearchResultById(id: string): SearchResult | null {
   return allResults.find((r) => r.id === id) ?? null;
 }

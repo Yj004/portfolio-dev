@@ -66,6 +66,7 @@ export function SearchBar({
 
     if (lucky) {
       if (trimmed) addToSearchHistory(trimmed);
+      // Land on the profile result page (pre-rendered in production)
       router.push("/result/profile-main");
       return;
     }

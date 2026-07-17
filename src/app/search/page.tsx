@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { SearchResultsPage } from "@/components/SearchResultsPage";
 
-// Avoid static caching of query results in production
-export const dynamic = "force-dynamic";
+// Keep search as a static shell; query handling is fully client-side via useSearchParams
+export const dynamic = "force-static";
 
 function SearchFallback() {
   return (
