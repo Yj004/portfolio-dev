@@ -21,7 +21,6 @@ export function SearchBar({
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(defaultValue);
-  const [focused, setFocused] = useState(false);
   const [open, setOpen] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -30,29 +29,38 @@ export function SearchBar({
     setQuery(defaultValue);
   }, [defaultValue]);
 
-  useEffect(() => {
-    if (focused) setHistory(getSearchHistory());
-  }, [focused]);
-
   const suggestions = query.trim()
     ? getAutocompleteSuggestions(query)
     : history;
 
-  const showDropdown = open && focused && suggestions.length > 0;
+  const showDropdown = open && suggestions.length > 0;
 
   const navigate = (q: string, lucky = false) => {
-    const trimmed = q.trim() || "yashjeet singh software engineer";
-    addToSearchHistory(trimmed);
+    const trimmed = q.trim();
     setOpen(false);
+    setActiveIndex(-1);
+
     if (lucky) {
+      if (trimmed) addToSearchHistory(trimmed);
       router.push("/result/profile-main");
       return;
     }
+
+    if (!trimmed) {
+      inputRef.current?.focus();
+      return;
+    }
+
+    addToSearchHistory(trimmed);
     router.push(`/search?q=${encodeURIComponent(trimmed)}`);
   };
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
+    if (activeIndex >= 0 && suggestions[activeIndex]) {
+      pickSuggestion(suggestions[activeIndex]);
+      return;
+    }
     navigate(query);
   };
 
@@ -65,6 +73,7 @@ export function SearchBar({
     const onClickOutside = (e: MouseEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
         setOpen(false);
+        setActiveIndex(-1);
       }
     };
     document.addEventListener("mousedown", onClickOutside);
@@ -72,39 +81,48 @@ export function SearchBar({
   }, []);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      setOpen(false);
+      setActiveIndex(-1);
+      return;
+    }
+
     if (!showDropdown) return;
+
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((i) => Math.min(i + 1, suggestions.length - 1));
+      setActiveIndex((i) => (i + 1) % suggestions.length);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveIndex((i) => Math.max(i - 1, 0));
-    } else if (e.key === "Enter" && activeIndex >= 0) {
-      e.preventDefault();
-      pickSuggestion(suggestions[activeIndex]);
-    } else if (e.key === "Escape") {
-      setOpen(false);
+      setActiveIndex((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
     }
   };
 
   const isHeader = variant === "header";
 
   return (
-    <div ref={wrapRef} className={`relative w-full ${isHeader ? "max-w-[584px]" : "max-w-[584px] mx-auto"}`}>
-      <form onSubmit={onSubmit}>
+    <div
+      ref={wrapRef}
+      className={[
+        "relative w-full",
+        isHeader ? "flex-1 min-w-0 max-w-[690px]" : "max-w-[584px] mx-auto",
+      ].join(" ")}
+    >
+      <form onSubmit={onSubmit} role="search">
         <div
           className={[
-            "flex items-center gap-3 bg-surface border border-outline rounded-full px-4 transition-shadow",
+            "flex items-center gap-3 bg-white border border-[#dfe1e5] rounded-full px-4 transition-shadow",
             isHeader ? "h-11" : "h-[46px] sm:h-[50px]",
-            focused
+            open
               ? "shadow-[0_2px_8px_1px_rgba(64,60,67,.24)] border-transparent"
               : "hover:shadow-[0_1px_6px_rgba(32,33,36,.28)] hover:border-transparent",
           ].join(" ")}
         >
-          <Search size={20} className="shrink-0 text-text-tertiary" />
+          <Search size={20} className="shrink-0 text-[#9aa0a6]" aria-hidden />
           <input
             ref={inputRef}
-            type="text"
+            type="search"
+            name="q"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -112,17 +130,19 @@ export function SearchBar({
               setActiveIndex(-1);
             }}
             onFocus={() => {
-              setFocused(true);
+              setHistory(getSearchHistory());
               setOpen(true);
             }}
-            onBlur={() => setFocused(false)}
             onKeyDown={onKeyDown}
             autoFocus={autoFocus}
+            autoComplete="off"
+            spellCheck={false}
             placeholder="Search portfolio..."
-            className="flex-1 bg-transparent text-base text-text-primary outline-none placeholder:text-text-tertiary"
+            className="flex-1 min-w-0 bg-transparent text-base text-[#202124] outline-none placeholder:text-[#9aa0a6]"
             aria-label="Search"
             aria-expanded={showDropdown}
             aria-autocomplete="list"
+            aria-controls="search-suggestions"
             role="combobox"
           />
           {query && (
@@ -130,9 +150,11 @@ export function SearchBar({
               type="button"
               onClick={() => {
                 setQuery("");
+                setOpen(true);
+                setActiveIndex(-1);
                 inputRef.current?.focus();
               }}
-              className="p-1 rounded-full hover:bg-surface-variant text-text-secondary"
+              className="p-1 rounded-full hover:bg-[#f1f3f4] text-[#70757a] cursor-pointer"
               aria-label="Clear"
             >
               <X size={18} />
@@ -140,8 +162,8 @@ export function SearchBar({
           )}
           <button
             type="button"
-            className="p-1 rounded-full hover:bg-surface-variant text-google-blue hidden sm:block"
-            aria-label="Voice search"
+            className="p-1 rounded-full hover:bg-[#f1f3f4] text-[#4285f4] hidden sm:flex cursor-pointer"
+            aria-label="Search"
             onClick={() => navigate(query)}
           >
             <Mic size={20} />
@@ -152,14 +174,14 @@ export function SearchBar({
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button
               type="submit"
-              className="px-5 py-2.5 text-sm text-text-primary bg-surface-variant border border-transparent rounded hover:border-outline hover:shadow-sm"
+              className="px-5 py-2.5 text-sm text-[#3c4043] bg-[#f8f9fa] border border-transparent rounded hover:border-[#dadce0] hover:shadow-sm cursor-pointer"
             >
               Portfolio Search
             </button>
             <button
               type="button"
               onClick={() => navigate(query, true)}
-              className="px-5 py-2.5 text-sm text-text-primary bg-surface-variant border border-transparent rounded hover:border-outline hover:shadow-sm"
+              className="px-5 py-2.5 text-sm text-[#3c4043] bg-[#f8f9fa] border border-transparent rounded hover:border-[#dadce0] hover:shadow-sm cursor-pointer"
             >
               I&apos;m Feeling Lucky
             </button>
@@ -169,29 +191,32 @@ export function SearchBar({
 
       {showDropdown && (
         <ul
-          className="absolute top-full left-0 right-0 mt-1 py-2 bg-surface rounded-lg border border-outline google-shadow-2 z-50 max-h-72 overflow-y-auto"
+          id="search-suggestions"
+          className="absolute top-full left-0 right-0 mt-1 py-2 bg-white rounded-lg border border-[#dadce0] google-shadow-2 z-50 max-h-72 overflow-y-auto"
           role="listbox"
         >
           {!query.trim() && history.length > 0 && (
-            <li className="px-4 py-1.5 text-[10px] font-medium uppercase tracking-wide text-text-tertiary">
+            <li className="px-4 py-1.5 text-[10px] font-medium uppercase tracking-wide text-[#70757a]">
               Recent searches
             </li>
           )}
           {suggestions.map((s, i) => (
-            <li key={s} role="option" aria-selected={i === activeIndex}>
+            <li key={`${s}-${i}`} role="option" aria-selected={i === activeIndex}>
               <button
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => pickSuggestion(s)}
                 className={[
-                  "w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors",
-                  i === activeIndex ? "bg-google-blue-light text-google-blue" : "text-text-primary hover:bg-surface-variant",
+                  "w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors cursor-pointer",
+                  i === activeIndex
+                    ? "bg-[#e8f0fe] text-[#1a73e8]"
+                    : "text-[#202124] hover:bg-[#f1f3f4]",
                 ].join(" ")}
               >
                 {!query.trim() ? (
-                  <Clock size={14} className="text-text-tertiary shrink-0" />
+                  <Clock size={14} className="text-[#9aa0a6] shrink-0" />
                 ) : (
-                  <Search size={14} className="text-text-tertiary shrink-0" />
+                  <Search size={14} className="text-[#9aa0a6] shrink-0" />
                 )}
                 <span className="truncate">{s}</span>
               </button>
@@ -201,8 +226,12 @@ export function SearchBar({
       )}
 
       {!isHeader && (
-        <p className="mt-4 text-center text-xs text-text-tertiary">
-          Press <kbd className="px-1.5 py-0.5 rounded border border-outline bg-surface-variant font-mono text-[10px]">/</kbd> to focus search
+        <p className="mt-4 text-center text-xs text-[#70757a]">
+          Press{" "}
+          <kbd className="px-1.5 py-0.5 rounded border border-[#dadce0] bg-[#f8f9fa] font-mono text-[10px]">
+            /
+          </kbd>{" "}
+          to focus search
         </p>
       )}
     </div>

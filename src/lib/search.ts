@@ -591,28 +591,55 @@ export function searchPortfolio(
   tab: SearchTab = "all"
 ): { results: SearchResult[]; timeMs: number } {
   const start = typeof performance !== "undefined" ? performance.now() : Date.now();
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = query
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .filter((t) => t.length >= 2);
 
   if (terms.length === 0) {
-    return { results: allResults.slice(0, 10), timeMs: 42 };
+    return { results: [], timeMs: 12 };
   }
 
   const scored = allResults
     .map((result) => {
       let score = 0;
-      const haystack = [result.title, result.snippet, result.displayUrl, ...result.keywords].join(" ").toLowerCase();
+      const title = result.title.toLowerCase();
+      const snippet = result.snippet.toLowerCase();
+      const keywords = result.keywords.map((k) => k.toLowerCase());
+      const haystack = [title, snippet, result.displayUrl, ...keywords]
+        .join(" ")
+        .toLowerCase();
 
       for (const term of terms) {
-        if (result.title.toLowerCase().includes(term)) score += 10;
-        if (result.keywords.some((k) => k.includes(term) || term.includes(k))) score += 8;
-        if (haystack.includes(term)) score += 4;
+        if (title.includes(term)) score += 12;
+        if (keywords.some((k) => k === term || k.startsWith(term))) score += 10;
+        else if (term.length >= 3 && keywords.some((k) => k.includes(term)))
+          score += 6;
+        if (snippet.includes(term)) score += 4;
+        if (haystack.includes(term)) score += 2;
       }
 
-      if (result.category === "profile" && terms.some((t) => ["yashjeet", "singh", "who"].includes(t))) score += 15;
+      // All query terms should contribute — prefer full matches
+      const matchedTerms = terms.filter(
+        (term) =>
+          title.includes(term) ||
+          snippet.includes(term) ||
+          keywords.some((k) => k.includes(term))
+      ).length;
+      if (matchedTerms === terms.length) score += 8;
+      else if (matchedTerms === 0) score = 0;
+
+      if (
+        result.category === "profile" &&
+        terms.some((t) => ["yashjeet", "singh", "who", "about"].includes(t))
+      ) {
+        score += 15;
+      }
 
       return { ...result, score };
     })
-    .filter((r) => r.score > 0)
+    .filter((r) => (r.score ?? 0) > 0)
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
 
   const tabFiltered =
@@ -626,10 +653,12 @@ export function searchPortfolio(
           return true;
         });
 
-  const results = tabFiltered.length > 0 ? tabFiltered.slice(0, 12) : allResults.slice(0, 8).map((r) => ({ ...r, score: 1 }));
   const end = typeof performance !== "undefined" ? performance.now() : Date.now();
 
-  return { results, timeMs: Math.max(12, Math.round(end - start) + Math.floor(Math.random() * 30)) };
+  return {
+    results: tabFiltered.slice(0, 12),
+    timeMs: Math.max(12, Math.round(end - start) + Math.floor(Math.random() * 20)),
+  };
 }
 
 export function getResumePath() {
