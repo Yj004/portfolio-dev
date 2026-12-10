@@ -56,7 +56,7 @@ export const resultDetails: Record<string, ResultDetail> = {
     subtitle: `${profile.title} · ${profile.tagline}`,
     category: "profile",
     displayUrl: `portfolio.dev › about › ${slugify(profile.name)}`,
-    meta: [profile.location, profile.availability, "Software Engineer"],
+    meta: [profile.location, profile.availability, "Senior AI Engineer"],
     summary: profile.summary,
     tags: ["GCP", "Backend", "GenAI", "Event-driven"],
     sections: [
@@ -77,7 +77,7 @@ export const resultDetails: Record<string, ResultDetail> = {
       },
       {
         heading: "Current focus",
-        body: "Building cloud-native data platforms and GenAI automation at AVA International while pursuing a B.Tech in Artificial Intelligence at Gurugram University.",
+        body: "Owning CommerceOS and the AromaPure platform end-to-end as a Senior AI Engineer and Assistant Manager at AVA International, while pursuing a B.Tech in Artificial Intelligence at Gurugram University.",
       },
     ],
     relatedIds: ["profile-metrics", "exp-ava-international", "proj-commerceos", "contact"],
@@ -90,7 +90,7 @@ export const resultDetails: Record<string, ResultDetail> = {
     displayUrl: "portfolio.dev › metrics",
     meta: ["Production scale", "SLA-driven engineering"],
     summary:
-      "Quantified impact across platforms I've built and operated — from event throughput to revenue retention.",
+      "Quantified impact across platforms I've built and operated — from event throughput to business growth.",
     sections: [
       {
         heading: "1M+ events / day",
@@ -105,25 +105,25 @@ export const resultDetails: Record<string, ResultDetail> = {
         body: "REST APIs built with FastAPI and async I/O, optimized with RBAC middleware and rate limiting to stay fast under concurrent load.",
       },
       {
-        heading: "₹3 Cr+ revenue retained",
-        body: "Automation workflows on the AromaPureAir IoT platform lifted client retention from ~60% to ~98%, contributing to verified revenue retention across 80+ enterprise clients.",
+        heading: "₹3 Cr/month business revenue",
+        body: "Business grew from $2K/month when I joined to ₹3 Cr/month on the platforms I built end-to-end. AromaPure automation lifted client retention from ~60% to ~98% across 80+ enterprise clients.",
       },
     ],
     relatedIds: ["profile-main", "proj-aromapureair", "exp-ava-international"],
   },
   "exp-ava-international": {
     id: "exp-ava-international",
-    title: "Software Engineer at AVA International",
+    title: "Senior AI Engineer (Assistant Manager) at AVA International",
     subtitle: "Dec 2025 – Present · Noida, India",
     category: "experience",
     displayUrl: "portfolio.dev › experience › ava-international",
     meta: ["Onsite", "GCP", "GenAI", "Multi-tenant"],
     summary:
-      "Leading backend engineering on a multi-tenant data platform and production LLM automation pipelines at AVA International.",
+      "Senior AI Engineer and Assistant Manager owning CommerceOS and the AromaPure platform end-to-end, plus multi-tenant data platforms and production LLM automation at AVA International.",
     sections: [
       {
         heading: "Role overview",
-        body: "Software Engineer responsible for designing and operating cloud-native systems on GCP. Working across data platform architecture, event-driven ETL, and production GenAI workflows in a fast-moving team.",
+        body: "Senior AI Engineer and Assistant Manager responsible for end-to-end ownership of CommerceOS and AromaPure: architecture, development, production, daily operations, and critical bug resolution. Also designs cloud-native GCP systems, event-driven ETL, and production GenAI workflows.",
       },
       {
         heading: "Key contributions",
@@ -171,12 +171,12 @@ export const resultDetails: Record<string, ResultDetail> = {
     displayUrl: "portfolio.dev › projects › commerceos",
     meta: projects[0].stack,
     summary:
-      "A stateless, event-sourced commerce data platform processing 1M+ operations/day with GenAI-powered inventory forecasting.",
+      "Enterprise commerce intelligence platform used by hundreds of teams: Unicommerce and multi-platform sync, inventory and profitability management, market alerts, and GenAI forecasting at 4M+ requests/week.",
     tags: projects[0].stack,
     sections: [
       {
         heading: "Overview",
-        body: "CommerceOS is a commerce data platform built on GCP using event-sourced microservices. Each service deploys independently, enabling fast iteration without coordinated releases. The platform ingests, transforms, and serves commerce data at production scale.",
+        body: "CommerceOS is an enterprise commerce intelligence platform used by hundreds of teams. It integrates multiple commerce platforms, syncs with Unicommerce for orders, inventory, and fulfilment, and manages inventory and profitability across products and channels. Built on GCP with event-sourced microservices, where each service deploys independently.",
       },
       {
         heading: "Architecture",
@@ -193,6 +193,10 @@ export const resultDetails: Record<string, ResultDetail> = {
         body: "Added an LLM-powered forecasting layer that surfaces reorder signals 48–72 hours ahead of stock depletion. This reduced stockout incidents by approximately 60%, turning reactive inventory management into proactive planning.",
       },
       {
+        heading: "Market & business intelligence",
+        body: "Market alerts flag whether a product's demand and pricing are trending up or down, so teams can act early. Business-intelligence views evaluate each operation and generate cross-business insights for leadership.",
+      },
+      {
         heading: "Impact",
         bullets: projects[0].highlights,
         body: "",
@@ -202,18 +206,18 @@ export const resultDetails: Record<string, ResultDetail> = {
   },
   "proj-aromapureair": {
     id: "proj-aromapureair",
-    title: "AromaPureAir",
+    title: "AromaPureAir Admin",
     subtitle: projects[1].subtitle,
     category: "project",
     displayUrl: "portfolio.dev › projects › aromapureair",
     meta: projects[1].stack,
     summary:
-      "IoT fleet backend managing 700+ devices across 80+ enterprise clients with multi-tenant SaaS automation.",
+      "Technician and operations admin platform managing 700+ IoT devices across 80+ enterprise clients, with multi-tenant SaaS automation.",
     tags: projects[1].stack,
     sections: [
       {
         heading: "Overview",
-        body: "AromaPureAir is an IoT fleet management backend and SaaS automation platform. It handles device state, telemetry ingestion, real-time alerting, and client onboarding for enterprise air purification deployments across India.",
+        body: "AromaPureAir Admin is the console technicians use for device service work, and the operations team uses it most heavily every day. It handles device state, telemetry ingestion, real-time alerting, and client onboarding for enterprise air purification deployments across India.",
       },
       {
         heading: "Scale & architecture",
@@ -227,7 +231,7 @@ export const resultDetails: Record<string, ResultDetail> = {
       },
       {
         heading: "Business impact",
-        body: "Automation workflows dramatically improved client retention — from approximately 60% to 98% — contributing to ₹3 Cr+ in verified revenue retention. The platform proved that backend automation directly drives business outcomes.",
+        body: "Automation workflows lifted client retention from approximately 60% to 98%. Together with the AromaPureAir Client App, the platform grew business revenue from $2K/month when I joined to ₹3 Cr/month today.",
       },
       {
         heading: "Key achievements",
@@ -239,18 +243,18 @@ export const resultDetails: Record<string, ResultDetail> = {
   },
   "proj-aromahpureair-app": {
     id: "proj-aromahpureair-app",
-    title: "AromaPureAir App",
+    title: "AromaPureAir Client App",
     subtitle: projects[2].subtitle,
     category: "project",
     displayUrl: "portfolio.dev › projects › aromahpureair-app",
     meta: projects[2].stack,
     summary:
-      "Mobile client app for enterprise IoT device management — real-time monitoring, alerts, and fleet visibility for AromaPureAir deployments.",
+      "Premium, enterprise-grade client app where customers monitor devices, alerts, and fleet status. Used by EY, Google, PwC, Optum, Bain & Company, Embassy, and major airports.",
     tags: projects[2].stack,
     sections: [
       {
         heading: "Overview",
-        body: "The AromaPureAir App is the client-facing mobile portal at app.aromahpureair.com. Enterprise clients use it to monitor IoT air purification devices, receive real-time telemetry alerts, and manage fleet operations from mobile devices in the field.",
+        body: "The AromaPureAir Client App is the customer-facing portal at app.aromahpureair.com, designed to a high-end enterprise product standard. Enterprise clients use it to monitor IoT air purification devices, receive real-time telemetry alerts, and manage fleet operations from mobile devices in the field.",
       },
       {
         heading: "Mobile-first experience",
@@ -325,8 +329,8 @@ export const resultDetails: Record<string, ResultDetail> = {
     subtitle: "Download CV",
     category: "profile",
     displayUrl: "portfolio.dev › resume",
-    meta: ["PDF", "Software Engineer", "GCP", "GenAI"],
-    summary: `Download ${profile.name}'s resume — Software Engineer with experience in GCP, event-driven backends, and production GenAI/LLM integration.`,
+    meta: ["PDF", "Senior AI Engineer", "GCP", "GenAI"],
+    summary: `Download ${profile.name}'s resume — Senior AI Engineer with experience in GCP, event-driven backends, and production GenAI/LLM integration.`,
     sections: [
       {
         heading: "Download",
@@ -441,7 +445,7 @@ education.forEach((edu) => {
         : []),
       {
         heading: "Context",
-        body: "Pursuing this degree alongside full-time software engineering work, applying AI and backend systems knowledge directly in production environments.",
+        body: "Pursuing this degree alongside full-time AI engineering work, applying AI and backend systems knowledge directly in production environments.",
       },
     ],
     relatedIds: ["profile-main", "exp-ava-international"],
@@ -503,6 +507,9 @@ const allResults: SearchResult[] = [
       "data integration",
       "data cleaning",
       "3 years",
+      "ai engineer",
+      "senior ai engineer",
+      "assistant manager",
       "portfolio",
       "who",
     ],
@@ -511,17 +518,17 @@ const allResults: SearchResult[] = [
     id: "profile-metrics",
     title: `${profile.name} — Impact & Metrics`,
     displayUrl: resultDetails["profile-metrics"].displayUrl,
-    snippet: "1M+ events/day · 99.9% uptime · <500ms p99 latency · ₹3 Cr+ revenue retained.",
+    snippet: "1M+ events/day · 99.9% uptime · ₹3 Cr/month business revenue · $2K to ₹3 Cr/month growth.",
     category: "profile",
     keywords: ["metrics", "impact", "uptime", "latency", "events", "revenue", "performance", "scale", "sla"],
   },
   {
     id: "exp-ava-international",
-    title: `Software Engineer at AVA International — ${experience[0].period}`,
+    title: `Senior AI Engineer (Assistant Manager) at AVA International — ${experience[0].period}`,
     displayUrl: resultDetails["exp-ava-international"].displayUrl,
     snippet: `${experience[0].location} · ${experience[0].type}. Multi-tenant GCP platform, 1M+ events/day ETL, production LLM pipelines.`,
     category: "experience",
-    keywords: ["ava", "ava international", "experience", "work", "job", "noida", "gcp", "genai", "llm", "etl", ...experience[0].highlights.join(" ").toLowerCase().split(/\W+/).filter((w) => w.length > 3)],
+    keywords: ["ava", "ava international", "experience", "work", "job", "noida", "gcp", "genai", "llm", "etl", "assistant manager", "senior ai engineer", "commerceos", ...experience[0].highlights.join(" ").toLowerCase().split(/\W+/).filter((w) => w.length > 3)],
   },
   {
     id: "exp-longway-india",
@@ -535,25 +542,25 @@ const allResults: SearchResult[] = [
     id: "proj-commerceos",
     title: `CommerceOS — ${projects[0].subtitle}`,
     displayUrl: resultDetails["proj-commerceos"].displayUrl,
-    snippet: `${projects[0].stack.join(" · ")}. Event-sourced microservices, GenAI forecasting, 1M+ ops/day.`,
+    snippet: `${projects[0].stack.join(" · ")}. Hundreds of teams, Unicommerce sync, inventory and profitability, market alerts.`,
     category: "project",
-    keywords: ["commerceos", "commerce", "project", "gcp", "bigquery", "pubsub", "fastapi", "forecasting", ...projects[0].highlights.join(" ").toLowerCase().split(/\W+/).filter((w) => w.length > 3)],
+    keywords: ["commerceos", "commerce", "project", "gcp", "bigquery", "pubsub", "fastapi", "forecasting", "unicommerce", "inventory", "profitability", "market alerts", "intelligence", ...projects[0].highlights.join(" ").toLowerCase().split(/\W+/).filter((w) => w.length > 3)],
   },
   {
     id: "proj-aromapureair",
-    title: `AromaPureAir — ${projects[1].subtitle}`,
+    title: `AromaPureAir Admin — ${projects[1].subtitle}`,
     displayUrl: resultDetails["proj-aromapureair"].displayUrl,
-    snippet: `${projects[1].stack.join(" · ")}. 700+ IoT devices, 80+ clients, ₹3 Cr+ revenue retention.`,
+    snippet: `${projects[1].stack.join(" · ")}. 700+ IoT devices, 80+ clients, ₹3 Cr/month business revenue.`,
     category: "project",
-    keywords: ["aromapureair", "aroma", "iot", "project", "saas", "telemetry", "fleet", "backend", ...projects[1].highlights.join(" ").toLowerCase().split(/\W+/).filter((w) => w.length > 3)],
+    keywords: ["aromapureair", "aroma", "iot", "project", "saas", "telemetry", "fleet", "backend", "admin", "technician", "operations", ...projects[1].highlights.join(" ").toLowerCase().split(/\W+/).filter((w) => w.length > 3)],
   },
   {
     id: "proj-aromahpureair-app",
-    title: `AromaPureAir App — ${projects[2].subtitle}`,
+    title: `AromaPureAir Client App — ${projects[2].subtitle}`,
     displayUrl: resultDetails["proj-aromahpureair-app"].displayUrl,
-    snippet: `${projects[2].stack.join(" · ")}. Mobile IoT dashboard at app.aromahpureair.com.`,
+    snippet: `${projects[2].stack.join(" · ")}. Enterprise client app used by EY, Google, PwC, Optum and more.`,
     category: "project",
-    keywords: ["aromahpureair", "aromapureair app", "mobile app", "app", "iot app", "mobile", "dashboard", "client portal", "app.aromahpureair.com", ...projects[2].highlights.join(" ").toLowerCase().split(/\W+/).filter((w) => w.length > 3)],
+    keywords: ["aromahpureair", "aromapureair app", "mobile app", "app", "iot app", "mobile", "dashboard", "client portal", "app.aromahpureair.com", "client app", "enterprise", "ey", "google", "pwc", "optum", ...projects[2].highlights.join(" ").toLowerCase().split(/\W+/).filter((w) => w.length > 3)],
   },
   {
     id: "proj-onescan",
@@ -567,7 +574,7 @@ const allResults: SearchResult[] = [
     id: "resume-pdf",
     title: `${profile.name} — Resume (PDF Download)`,
     displayUrl: "portfolio.dev › resume › download",
-    snippet: `Download ${profile.name}'s resume. Software Engineer · GCP · Backend · GenAI · 1M+ events/day.`,
+    snippet: `Download ${profile.name}'s resume. Senior AI Engineer · GCP · Backend · GenAI · 1M+ events/day.`,
     category: "profile",
     keywords: ["resume", "cv", "pdf", "download", "curriculum", "vitae", "yashjeet resume"],
   },
@@ -701,5 +708,5 @@ export function getResumePath() {
 }
 
 export function getLuckyQuery(): string {
-  return "yashjeet singh software engineer gcp";
+  return "yashjeet singh ai engineer gcp";
 }

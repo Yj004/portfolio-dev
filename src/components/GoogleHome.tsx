@@ -6,7 +6,9 @@ import { GoogleLogo } from "@/components/GoogleLogo";
 import { SearchBar } from "@/components/SearchBar";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
-import { metrics, profile, projects } from "@/data/portfolio";
+import { ArrowRight } from "lucide-react";
+import { ClientLogos } from "@/components/ClientLogos";
+import { businessGrowth, metrics, profile, projects } from "@/data/portfolio";
 import { suggestedSearches } from "@/lib/search";
 
 const topNavLink =
@@ -99,7 +101,7 @@ export function GoogleHome() {
       <main className="flex-1 flex flex-col items-center px-4 pt-6 sm:pt-10 pb-16">
         {profile.openToWork && (
           <span className="mb-4 text-xs font-medium px-3 py-1 rounded-full bg-[#e6f4ea] text-[#137333] border border-[#ceead6]">
-            Open to opportunities · 3+ Years Experience
+            Open to opportunities · Senior AI Engineer
           </span>
         )}
         <GoogleLogo size="large" className="mb-6" />
@@ -137,6 +139,33 @@ export function GoogleHome() {
               <div className="text-xs text-[#5f6368] mt-0.5">{m.label}</div>
             </div>
           ))}
+        </section>
+
+        {/* Business Growth */}
+        <section
+          aria-label="Business growth"
+          className="mt-10 w-full max-w-[920px] rounded-xl border border-[#d2e3fc] bg-[#f8fbff] p-5 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-4 items-center"
+        >
+          <div className="text-center sm:text-left">
+            <p className="text-xs text-[#5f6368]">{businessGrowth.startLabel}</p>
+            <p className="text-2xl font-semibold text-[#202124]">{businessGrowth.startValue}</p>
+          </div>
+          <div className="flex justify-center text-[#1a73e8]">
+            <ArrowRight size={22} />
+          </div>
+          <div className="text-center sm:text-right">
+            <p className="text-xs text-[#5f6368]">{businessGrowth.currentLabel}</p>
+            <p className="text-2xl font-semibold text-[#1a73e8]">{businessGrowth.currentValue}</p>
+          </div>
+          <p className="sm:col-span-3 text-xs text-[#5f6368] text-center">{businessGrowth.note}</p>
+        </section>
+
+        {/* Enterprise Clients */}
+        <section className="mt-10 w-full max-w-[920px]">
+          <ClientLogos
+            title="Trusted by enterprise clients"
+            subtitle="Leadership teams at these organisations use the platforms I built end-to-end"
+          />
         </section>
 
         {/* What I Know */}

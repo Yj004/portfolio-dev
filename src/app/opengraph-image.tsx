@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Yashjeet Singh — Software Engineer";
+export const alt = "Yashjeet Singh — Senior AI Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default function OgImage() {
           Yashjeet Singh
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#5f6368", marginTop: 12 }}>
-          Software Engineer · GCP · Backend · GenAI
+          Senior AI Engineer · GCP · Backend · GenAI
         </div>
         <div style={{ display: "flex", fontSize: 18, color: "#1a73e8", marginTop: 24 }}>
           1M+ events/day · 99.9% uptime · Portfolio Search

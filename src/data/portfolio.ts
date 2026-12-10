@@ -3,8 +3,9 @@ export const PROFILE_IMAGE = "/yashjeet.png";
 
 export const profile = {
   name: "Yashjeet Singh",
-  title: "Software Engineer",
-  tagline: "GCP & Backend Systems · RAG, LLM Fine-tuning & Data Engineering",
+  title: "Senior AI Engineer",
+  designation: "Assistant Manager",
+  tagline: "Senior AI Engineer · Enterprise Commerce & IoT Platforms · GCP & GenAI",
   image: PROFILE_IMAGE,
   email: "work.yashjeet@gmail.com",
   phone: "+91-9729840783",
@@ -14,15 +15,37 @@ export const profile = {
   linkedin: "https://linkedin.com/in/yashjeet-singh",
   github: "https://github.com/yj004",
   summary:
-    "Software engineer with 3+ years of experience designing and operating event-driven, cloud-native systems on Google Cloud Platform, including pipelines processing 1M+ events/day across multi-tenant environments. Builds production GenAI workflows — including RAG with vector databases, LLM fine-tuning, Claude (Opus/Sonnet), and OpenAI APIs — alongside scalable data modeling, data integration, and data cleaning pipelines. Comfortable owning a service end-to-end — design, deployment, monitoring, and incident response — in small, fast-moving teams with limited tooling and no existing playbook. Currently pursuing a B.Tech in Artificial Intelligence alongside full-time engineering work.",
+    "Senior AI Engineer and Assistant Manager with 3+ years of experience building and running enterprise platforms end-to-end: architecture, development, production, daily operations, and critical bug resolution. Built the AromaPure Admin and AromaPure Client App, which grew the business from $2K/month when I joined to ₹3 Cr/month today. Also built CommerceOS, used by hundreds of teams for multi-platform commerce sync (Unicommerce), inventory and profitability management, and market alerts. Builds production AI systems including RAG with vector databases, LLM fine-tuning, and Claude/OpenAI integrations, alongside event-driven GCP pipelines processing 1M+ events/day. Currently pursuing a B.Tech in Artificial Intelligence alongside full-time engineering work.",
 };
 
 export const metrics = [
   { value: "3+ Years", label: "Experience" },
+  { value: "₹3 Cr / mo", label: "Monthly revenue" },
+  { value: "4M+ / wk", label: "CommerceOS requests" },
   { value: "1M+", label: "Events / day" },
   { value: "99.9%", label: "Platform uptime" },
-  { value: "<500ms", label: "p99 API latency" },
-  { value: "₹3 Cr+", label: "Revenue retained" },
+];
+
+// Business growth since joining, as reported by the owner.
+export const businessGrowth = {
+  startValue: "$2K / month",
+  startLabel: "Business revenue when I joined",
+  currentValue: "₹3 Cr / month",
+  currentLabel: "Business revenue today",
+  note: "Built end-to-end by me: development, production, operations, and critical bug resolution.",
+};
+
+// Enterprise clients. Logos live in /public/clients. A null logo renders the name as text.
+export const clients = [
+  { name: "EY", logo: "/clients/ey.png", sector: "Professional Services" },
+  { name: "Google", logo: "/clients/google.png", sector: "Technology" },
+  { name: "PwC", logo: "/clients/pwc.png", sector: "Professional Services" },
+  { name: "Optum", logo: "/clients/optum.png", sector: "Healthcare" },
+  { name: "Bain & Company", logo: "/clients/bain.png", sector: "Consulting" },
+  { name: "Embassy", logo: "/clients/embassy.png", sector: "Real Estate" },
+  { name: "Hyderabad Airport", logo: "/clients/hyderabad-airport.png", sector: "Aviation" },
+  { name: "Indira Gandhi Airport", logo: "/clients/indira-gandhi-airport.png", sector: "Aviation" },
+  { name: "Jawahar Airport", logo: null, sector: "Aviation" },
 ];
 
 export const skills = [
@@ -78,6 +101,17 @@ export const skills = [
     ],
   },
   {
+    category: "Commerce & IoT Platforms",
+    items: [
+      "Unicommerce sync",
+      "Multi-platform integrations",
+      "Inventory management",
+      "Profitability analytics",
+      "Market alert systems",
+      "IoT telemetry",
+    ],
+  },
+  {
     category: "System Design",
     items: [
       "Distributed systems",
@@ -89,16 +123,28 @@ export const skills = [
       "Incident response",
     ],
   },
+  {
+    category: "Product Ownership & Leadership",
+    items: [
+      "End-to-end product ownership",
+      "Production operations",
+      "Critical bug resolution",
+      "Leadership reporting",
+      "Assistant Manager",
+    ],
+  },
 ];
 
 export const experience = [
   {
-    role: "Software Engineer",
+    role: "Senior AI Engineer · Assistant Manager",
     company: "AVA International",
     location: "Noida, India",
     type: "Onsite",
     period: "Dec 2025 – Present",
     highlights: [
+      "Owned CommerceOS and the AromaPure platform end-to-end: architecture, development, production deployment, daily operations, and critical bug resolution.",
+      "Grew business revenue from $2K/month when I joined to ₹3 Cr/month on the platforms I built, now used by enterprise clients including EY, Google, PwC, and Optum.",
       "Designed a multi-tenant data platform on GCP (Cloud Run + BigQuery) supporting 5 isolated tenants and ~200K records/day with zero-downtime deploys.",
       "Built an event-driven ETL pipeline handling 1M+ events/day, using idempotent consumers and automated retries to minimize duplicate processing.",
       "Developed production LLM pipelines on Claude Opus/Sonnet — structured prompt chains, agent loops, and output validation — deployed as live internal automation.",
@@ -123,62 +169,67 @@ export const projects = [
   {
     name: "CommerceOS",
     slug: "commerceos",
-    subtitle: "Commerce Data Platform",
+    subtitle: "Enterprise Commerce Intelligence Platform",
     deployUrl: "https://avaipl-commerceos.vercel.app",
     viewport: "desktop" as const,
-    stack: ["GCP", "BigQuery", "Pub/Sub", "FastAPI", "Docker", "LLM Integration"],
+    stack: ["GCP", "BigQuery", "Pub/Sub", "FastAPI", "Unicommerce Sync", "GenAI Forecasting"],
     kpis: [
-      { value: "4M+ / wk", label: "Requests Managed", detail: "High-throughput production load" },
-      { value: "99.993%", label: "Success Rate", detail: "Only ~273 errors in 4M requests" },
-      { value: "100+", label: "Active Users", detail: "Concurrent multi-tenant teams" },
-      { value: "<500ms", label: "p99 API Latency", detail: "Under concurrent load" },
+      { value: "Hundreds", label: "Teams Using It", detail: "Business, ops, and leadership teams" },
+      { value: "4M+ / wk", label: "Requests Managed", detail: "100+ active users" },
+      { value: "99.993%", label: "Success Rate", detail: "~273 errors in 4M requests" },
+      { value: "Unicommerce", label: "Live Sync", detail: "Orders, inventory & fulfilment data" },
       { value: "~60%", label: "Fewer Stockouts", detail: "48–72h GenAI reorder signals" },
       { value: "~40%", label: "Less Downtime", detail: "Circuit breakers & DLQ replay" },
     ],
     highlights: [
-      "Manages 4M+ requests/week for 100+ active users with a 99.993% success rate (~273 error requests across 4 million requests).",
-      "Designed a stateless, event-sourced microservices system processing 1M+ operations/day with independent deploy pipelines.",
-      "Added a GenAI forecasting layer surfacing reorder signals 48–72 hours ahead of depletion, reducing stockout incidents by ~60%.",
-      "Implemented circuit breakers, retry budgets, and dead-letter queues, cutting downtime ~40% and improving response time ~25%.",
+      "Used by hundreds of teams to run commerce operations, inventory, and profitability from one platform.",
+      "Integrates multiple commerce platforms and syncs with Unicommerce for orders, inventory, and fulfilment data.",
+      "Inventory and profitability management across products and channels, with GenAI forecasts surfacing reorder signals 48–72 hours ahead of stock depletion (~60% fewer stockouts).",
+      "Market alert system that flags whether demand and pricing for a product are moving up or down, so teams act early.",
+      "Business-intelligence layer that evaluates each operation and produces cross-business insights for leadership.",
+      "Handles 4M+ requests/week for 100+ active users at 99.993% success, backed by circuit breakers, retry budgets, and dead-letter queues.",
     ],
   },
   {
-    name: "AromaPureAir",
+    name: "AromaPureAir Admin",
     slug: "aromapureair",
-    subtitle: "IoT Fleet Backend & SaaS Automation",
+    subtitle: "Technician & Operations Admin Platform",
     deployUrl: "https://aromapureair.vercel.app",
     viewport: "desktop" as const,
-    stack: ["Python", "IoT Telemetry", "SaaS Backend", "Event Processing"],
+    clientsShowcase: true,
+    stack: ["Python", "IoT Telemetry", "SaaS Backend", "Operations Workflows"],
     kpis: [
-      { value: "700+", label: "IoT Devices", detail: "Live fleet telemetry & state" },
+      { value: "700+", label: "IoT Devices", detail: "Live device state & telemetry" },
       { value: "80+", label: "Enterprise Clients", detail: "Isolated multi-tenant pipelines" },
-      { value: "~98%", label: "Client Retention", detail: "Lifted from ~60% via automation" },
-      { value: "₹3 Cr+", label: "Revenue Retained", detail: "Verified business impact" },
-      { value: "0 Eng Hrs", label: "Client Onboarding", detail: "Self-service tenant provisioning" },
+      { value: "~98%", label: "Client Retention", detail: "Up from ~60% via automation" },
+      { value: "₹3 Cr / mo", label: "Business Revenue", detail: "Revenue from the AromaPure platform" },
     ],
     highlights: [
-      "Built a backend managing 700+ IoT devices across 80+ enterprise clients — device state, telemetry ingestion, real-time alerting.",
-      "Automation workflows lifted client retention from ~60% to ~98%, contributing to ₹3 Cr+ in verified revenue retention.",
-      "Designed a multi-tenant SaaS architecture with isolated per-client data pipelines, enabling onboarding without engineering involvement.",
+      "Admin console used by technicians for device service work, and used most heavily by the operations team every day.",
+      "Manages 700+ IoT devices across 80+ enterprise clients: device state, telemetry ingestion, and real-time alerting.",
+      "Automation workflows lifted client retention from ~60% to ~98%, a core driver of the business growing to ₹3 Cr/month.",
+      "Multi-tenant SaaS with isolated per-client data pipelines, so new clients onboard without engineering involvement.",
     ],
   },
   {
-    name: "AromaPureAir App",
+    name: "AromaPureAir Client App",
     slug: "aromahpureair-app",
-    subtitle: "Mobile Client App · Enterprise IoT Dashboard",
+    subtitle: "Enterprise Client App · High-End Product UI/UX",
     deployUrl: "https://app.aromahpureair.com",
     viewport: "mobile" as const,
-    stack: ["Mobile Web", "IoT Dashboard", "Real-time Telemetry", "Client Portal"],
+    clientsShowcase: true,
+    stack: ["Mobile Web", "Enterprise UX", "Real-time Telemetry", "Client Portal"],
     kpis: [
-      { value: "700+", label: "Devices Monitored", detail: "Real-time mobile visibility" },
-      { value: "80+", label: "Enterprise Teams", detail: "Active field & ops users" },
-      { value: "<2s", label: "Alert Delivery", detail: "Live device telemetry push" },
-      { value: "99.9%", label: "Portal Uptime", detail: "Mobile-first web client" },
+      { value: "9", label: "Enterprise Clients", detail: "Including EY, Google, PwC, and Optum" },
+      { value: "700+", label: "Devices Visible", detail: "Live device status for each client" },
+      { value: "Live", label: "Alerts", detail: "Telemetry alerts and fleet visibility" },
+      { value: "Enterprise-grade", label: "UI/UX", detail: "Designed as a high-end client product" },
     ],
     highlights: [
-      "Client-facing mobile app for monitoring and managing AromaPureAir IoT devices on the go.",
-      "Real-time device status, telemetry alerts, and fleet visibility for 80+ enterprise clients.",
-      "Optimized mobile experience for field teams managing 700+ connected devices across deployments.",
+      "Premium, enterprise-grade client app where customers monitor their devices, alerts, and fleet status with a high-end product experience.",
+      "Used by enterprise clients including EY, Google, PwC, Optum, Bain & Company, Embassy, and major airports.",
+      "Real-time device status, telemetry alerts, and fleet visibility for 700+ connected devices across 80+ enterprise accounts.",
+      "Mobile-first design for field teams, built on the same multi-tenant backend as AromaPureAir Admin.",
     ],
     demoCredentials: {
       username: "DL-CL-25-10005",

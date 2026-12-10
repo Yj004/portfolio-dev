@@ -4,6 +4,13 @@ import { suggestedSearchQueries } from "@/lib/search-index";
 const STATIC_SUGGESTIONS = [
   "yashjeet singh",
   "software engineer",
+  "senior ai engineer",
+  "ai engineer",
+  "assistant manager",
+  "clients",
+  "unicommerce",
+  "aromapureair admin",
+  "aromapureair client app",
   "rag",
   "llm fine-tuning",
   "vector database",

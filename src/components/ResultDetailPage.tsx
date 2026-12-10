@@ -15,6 +15,7 @@ import {
 import { getProjectByResultId, projectLivePath } from "@/lib/projects";
 import { ProjectFrame } from "@/components/ProjectFrame";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { ClientLogos } from "@/components/ClientLogos";
 import { ContactForm } from "@/components/ContactForm";
 import { ResumeDownloadCard } from "@/components/KnowledgePanel";
 import { DemoCredentials } from "@/components/DemoCredentials";
@@ -169,6 +170,15 @@ export function ResultDetailPage({ id }: ResultDetailPageProps) {
                 ))}
               </div>
             </section>
+          )}
+
+          {project && "clientsShowcase" in project && project.clientsShowcase && (
+            <div className="mb-8 rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-5">
+              <ClientLogos
+                title="Enterprise clients using this platform"
+                subtitle="Organisations whose teams and leadership use the app every day"
+              />
+            </div>
           )}
 
           {project && liveHref && (

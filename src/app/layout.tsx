@@ -21,9 +21,10 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "Yashjeet Singh — Portfolio Search",
   description:
-    "Search Yashjeet Singh's portfolio — Software Engineer specializing in GCP, backend systems, and GenAI/LLM integration.",
+    "Search Yashjeet Singh's portfolio — Senior AI Engineer specializing in GCP, backend systems, and GenAI/LLM integration.",
   keywords: [
-    "Software Engineer",
+    "AI Engineer",
+    "Senior AI Engineer",
     "GCP",
     "Backend",
     "GenAI",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Yashjeet Singh" }],
   openGraph: {
-    title: "Yashjeet Singh — Software Engineer",
+    title: "Yashjeet Singh — Senior AI Engineer",
     description:
       "GCP & Backend Systems · GenAI / LLM Integration · 1M+ events/day",
     type: "website",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yashjeet Singh — Software Engineer",
+    title: "Yashjeet Singh — Senior AI Engineer",
     description: "GCP · Backend · GenAI · Search my portfolio",
   },
 };

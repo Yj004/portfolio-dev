@@ -1,4 +1,6 @@
 import {
+  businessGrowth,
+  clients,
   education,
   experience,
   metrics,
@@ -111,6 +113,19 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
         .filter(Boolean)
         .join("\n"),
     });
+  });
+
+  // 5b. Enterprise clients & business growth
+  chunks.push({
+    id: "clients-and-growth",
+    title: "Enterprise Clients & Business Growth",
+    category: "Clients",
+    url: "/search?q=clients",
+    content: [
+      `Enterprise clients: ${clients.map((c) => c.name).join(", ")}`,
+      `Business growth: ${businessGrowth.startValue} monthly revenue when joined, now ${businessGrowth.currentValue} monthly revenue. ${businessGrowth.note}`,
+      "Platforms built end-to-end: CommerceOS (used by hundreds of teams; Unicommerce sync, inventory and profitability management, market alert system) and AromaPure Admin & Client App (technicians and operations team admin; enterprise client portal).",
+    ].join("\n"),
   });
 
   // 6. Education
