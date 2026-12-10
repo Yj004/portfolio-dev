@@ -18,34 +18,100 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const SITE_URL = "https://www.yashjeet.space";
+
 export const metadata: Metadata = {
-  title: "Yashjeet Singh — Portfolio Search",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Yashjeet Singh — Senior AI Engineer | AromaPure AI, CommerceOS, RAG & GCP",
+    template: "%s | Yashjeet Singh — Senior AI Engineer",
+  },
   description:
-    "Search Yashjeet Singh's portfolio — Senior AI Engineer specializing in GCP, backend systems, and GenAI/LLM integration.",
+    "Yashjeet Singh — Senior AI Engineer & Assistant Manager (3+ years). Built AromaPureAir Admin & Client App ($2K to ₹3 Cr/month revenue for EY, Google, PwC, Optum), CommerceOS (4M+ reqs/week, Unicommerce sync), and MailInsider RAG.",
   keywords: [
-    "AI Engineer",
+    "Yashjeet Singh",
     "Senior AI Engineer",
-    "GCP",
-    "Backend",
-    "GenAI",
-    "LLM",
+    "AI Engineer",
+    "Software Engineer",
+    "AromaPure",
+    "AromaPureAir",
+    "AromaPure AI",
+    "CommerceOS",
+    "MailInsider RAG",
+    "RAG Engineer",
+    "LLM Fine-tuning",
+    "Vector Databases",
+    "Data Modeling",
+    "Data Integration",
+    "Data Cleaning",
+    "GCP Backend Engineer",
     "FastAPI",
     "Python",
-    "Yashjeet Singh",
+    "Hire AI Engineer India",
   ],
-  authors: [{ name: "Yashjeet Singh" }],
+  authors: [{ name: "Yashjeet Singh", url: SITE_URL }],
+  creator: "Yashjeet Singh",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Yashjeet Singh — Senior AI Engineer",
+    title: "Yashjeet Singh — Senior AI Engineer | AromaPure AI & CommerceOS",
     description:
-      "GCP & Backend Systems · GenAI / LLM Integration · 1M+ events/day",
+      "Senior AI Engineer & Assistant Manager · Built AromaPureAir ($2K to ₹3 Cr/mo), CommerceOS (4M+ reqs/wk), and MailInsider RAG.",
+    url: SITE_URL,
     type: "website",
-    siteName: "Yashjeet Portfolio",
+    siteName: "Yashjeet Singh Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yashjeet Singh — Senior AI Engineer",
-    description: "GCP · Backend · GenAI · Search my portfolio",
+    title: "Yashjeet Singh — Senior AI Engineer | AromaPure AI & CommerceOS",
+    description:
+      "Senior AI Engineer · RAG, LLM Fine-tuning, Vector DBs, GCP, AromaPureAir & CommerceOS.",
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yashjeet Singh",
+  url: SITE_URL,
+  image: `${SITE_URL}/yashjeet.png`,
+  jobTitle: "Senior AI Engineer & Assistant Manager",
+  worksFor: {
+    "@type": "Organization",
+    name: "AVA International",
+  },
+  sameAs: [
+    "https://linkedin.com/in/yashjeet-singh",
+    "https://github.com/yj004",
+    "https://mailinsider.yashjeet.space",
+  ],
+  knowsAbout: [
+    "Artificial Intelligence",
+    "RAG (Retrieval-Augmented Generation)",
+    "LLM Fine-tuning",
+    "Vector Databases",
+    "Data Modeling",
+    "Data Integration",
+    "Data Cleaning",
+    "Google Cloud Platform",
+    "FastAPI",
+    "Python",
+    "AromaPureAir",
+    "CommerceOS",
+  ],
 };
 
 export default function RootLayout({
@@ -56,6 +122,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} h-full scroll-smooth`}>
       <body className="min-h-full flex flex-col antialiased bg-white text-[#202124] font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <GlobalShortcuts />
         {children}
         <RagChatbot />
