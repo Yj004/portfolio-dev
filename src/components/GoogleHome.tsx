@@ -8,6 +8,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { ArrowRight } from "lucide-react";
 import { ClientLogos } from "@/components/ClientLogos";
+import { LiveAgentsOverlay } from "@/components/LiveAgentsOverlay";
 import { businessGrowth, metrics, profile, projects } from "@/data/portfolio";
 import { suggestedSearches } from "@/lib/search";
 
@@ -68,6 +69,7 @@ export function GoogleHome() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
+      <LiveAgentsOverlay />
       <header className="relative z-20 shrink-0 flex items-center justify-end gap-4 px-4 sm:px-6 py-3 text-sm bg-white">
         <nav className="flex items-center gap-4 sm:gap-6" aria-label="Top navigation">
           <Link href="/result/profile-main" className={topNavLink}>

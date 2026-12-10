@@ -45,7 +45,7 @@ export const clients = [
   { name: "Embassy", logo: "/clients/embassy.png", sector: "Real Estate" },
   { name: "Hyderabad Airport", logo: "/clients/hyderabad-airport.png", sector: "Aviation" },
   { name: "Indira Gandhi Airport", logo: "/clients/indira-gandhi-airport.png", sector: "Aviation" },
-  { name: "Jawahar Airport", logo: null, sector: "Aviation" },
+  { name: "Jewar Airport (Noida)", logo: null, sector: "Aviation" },
 ];
 
 export const skills = [
