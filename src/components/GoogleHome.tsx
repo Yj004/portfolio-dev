@@ -164,7 +164,7 @@ export function GoogleHome() {
         <section className="mt-10 w-full max-w-[920px]">
           <ClientLogos
             title="Trusted by enterprise clients"
-            subtitle="Leadership teams at these organisations use the platforms I built end-to-end"
+            subtitle="All of these organisations use the applications I built end-to-end to run their operational and user-facing workflows"
           />
         </section>
 

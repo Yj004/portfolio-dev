@@ -176,7 +176,7 @@ export function ResultDetailPage({ id }: ResultDetailPageProps) {
             <div className="mb-8 rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-5">
               <ClientLogos
                 title="Enterprise clients using this platform"
-                subtitle="Organisations whose teams and leadership use the app every day"
+                subtitle="All of these organisations use this application to run their operational and user-facing workflows"
               />
             </div>
           )}
