@@ -4,6 +4,12 @@ import { suggestedSearchQueries } from "@/lib/search-index";
 const STATIC_SUGGESTIONS = [
   "yashjeet singh",
   "software engineer",
+  "rag",
+  "llm fine-tuning",
+  "vector database",
+  "data modeling",
+  "data integration",
+  "data cleaning",
   "gcp backend",
   "genai llm",
   "commerceos",

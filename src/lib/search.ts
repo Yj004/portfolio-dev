@@ -140,7 +140,7 @@ export const resultDetails: Record<string, ResultDetail> = {
   "exp-longway-india": {
     id: "exp-longway-india",
     title: "Software Engineer at Longway India",
-    subtitle: "Mar 2025 – Nov 2025 · Delhi, India",
+    subtitle: `${experience[1].period} · ${experience[1].location}`,
     category: "experience",
     displayUrl: "portfolio.dev › experience › longway-india",
     meta: ["Onsite", "Event-driven", "Redis", "OCR"],
@@ -460,6 +460,18 @@ function getSkillUsage(skill: string): string {
       "Primary write path for high-throughput ingestion at Longway India — handling ~40 concurrent writes/sec with Firestore fallback.",
     "Claude (Opus, Sonnet)":
       "Production LLM pipelines with structured prompt chains, agent loops, and output validation for internal automation.",
+    "RAG (Retrieval-Augmented Generation)":
+      "Production retrieval-augmented generation pipelines pairing semantic embeddings and vector search with LLMs for grounded, low-hallucination answers.",
+    "LLM Fine-tuning":
+      "Domain-specific LLM fine-tuning, dataset curation, and evaluation workflows to improve task accuracy and reduce inference latency.",
+    "Vector Databases":
+      "High-dimensional embedding storage, hybrid semantic + metadata search, and fast similarity retrieval powering RAG and AI knowledge workflows.",
+    "Data Modeling":
+      "Designing multi-tenant analytical and operational schemas in BigQuery, SQL, and NoSQL stores for reliable, scalable querying.",
+    "Data Integration":
+      "Connecting multi-platform external sources into unified, event-driven ingestion pipelines with idempotent consumers and fault tolerance.",
+    "Data Cleaning":
+      "Automated schema validation (112+ rules), deduplication, normalization, and anomaly filtering to ensure 99.9% data integrity.",
   };
   return (
     usage[skill] ??
@@ -474,7 +486,26 @@ const allResults: SearchResult[] = [
     displayUrl: resultDetails["profile-main"].displayUrl,
     snippet: profile.summary,
     category: "profile",
-    keywords: ["yashjeet", "singh", "about", "software engineer", "engineer", "backend", "gcp", "genai", "llm", "portfolio", "who"],
+    keywords: [
+      "yashjeet",
+      "singh",
+      "about",
+      "software engineer",
+      "engineer",
+      "backend",
+      "gcp",
+      "genai",
+      "llm",
+      "rag",
+      "llm fine-tuning",
+      "vector database",
+      "data modeling",
+      "data integration",
+      "data cleaning",
+      "3 years",
+      "portfolio",
+      "who",
+    ],
   },
   {
     id: "profile-metrics",

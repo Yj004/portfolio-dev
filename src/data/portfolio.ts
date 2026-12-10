@@ -1,10 +1,10 @@
 export const RESUME_PATH = "/yashjeet-singh-resume.pdf";
-export const PROFILE_IMAGE = "/yashjeet.jpg";
+export const PROFILE_IMAGE = "/yashjeet.png";
 
 export const profile = {
   name: "Yashjeet Singh",
   title: "Software Engineer",
-  tagline: "GCP & Backend Systems · GenAI / LLM Integration",
+  tagline: "GCP & Backend Systems · RAG, LLM Fine-tuning & Data Engineering",
   image: PROFILE_IMAGE,
   email: "work.yashjeet@gmail.com",
   phone: "+91-9729840783",
@@ -14,10 +14,11 @@ export const profile = {
   linkedin: "https://linkedin.com/in/yashjeet-singh",
   github: "https://github.com/yj004",
   summary:
-    "Software engineer with 1+ year of experience designing and operating event-driven, cloud-native systems on Google Cloud Platform, including pipelines processing 1M+ events/day across multi-tenant environments. Builds production GenAI workflows using Claude (Opus/Sonnet) and OpenAI APIs for structured extraction, agent loops, and process automation. Comfortable owning a service end-to-end — design, deployment, monitoring, and incident response — in small, fast-moving teams with limited tooling and no existing playbook. Currently pursuing a B.Tech in Artificial Intelligence alongside full-time engineering work.",
+    "Software engineer with 3+ years of experience designing and operating event-driven, cloud-native systems on Google Cloud Platform, including pipelines processing 1M+ events/day across multi-tenant environments. Builds production GenAI workflows — including RAG with vector databases, LLM fine-tuning, Claude (Opus/Sonnet), and OpenAI APIs — alongside scalable data modeling, data integration, and data cleaning pipelines. Comfortable owning a service end-to-end — design, deployment, monitoring, and incident response — in small, fast-moving teams with limited tooling and no existing playbook. Currently pursuing a B.Tech in Artificial Intelligence alongside full-time engineering work.",
 };
 
 export const metrics = [
+  { value: "3+ Years", label: "Experience" },
   { value: "1M+", label: "Events / day" },
   { value: "99.9%", label: "Platform uptime" },
   { value: "<500ms", label: "p99 API latency" },
@@ -50,6 +51,10 @@ export const skills = [
   {
     category: "Data & Messaging",
     items: [
+      "Vector Databases",
+      "Data Modeling",
+      "Data Integration",
+      "Data Cleaning",
       "Redis",
       "Firestore",
       "Real-time ETL/ELT",
@@ -62,6 +67,8 @@ export const skills = [
   {
     category: "GenAI & LLMs",
     items: [
+      "RAG (Retrieval-Augmented Generation)",
+      "LLM Fine-tuning",
       "Claude (Opus, Sonnet)",
       "OpenAI APIs",
       "Prompt engineering",
@@ -103,7 +110,7 @@ export const experience = [
     company: "Longway India",
     location: "Delhi, India",
     type: "Onsite",
-    period: "Mar 2025 – Nov 2025",
+    period: "Mar 2024 – Nov 2025",
     highlights: [
       "Built OneScan, an event-driven capture system integrating 3 external platforms, replacing manual data entry and cutting ingestion lag from hours to under a second.",
       "Designed a Redis-primary / Firestore-fallback write path handling ~40 concurrent writes/sec with no data loss during partial outages.",
@@ -120,7 +127,16 @@ export const projects = [
     deployUrl: "https://avaipl-commerceos.vercel.app",
     viewport: "desktop" as const,
     stack: ["GCP", "BigQuery", "Pub/Sub", "FastAPI", "Docker", "LLM Integration"],
+    kpis: [
+      { value: "4M+ / wk", label: "Requests Managed", detail: "High-throughput production load" },
+      { value: "99.993%", label: "Success Rate", detail: "Only ~273 errors in 4M requests" },
+      { value: "100+", label: "Active Users", detail: "Concurrent multi-tenant teams" },
+      { value: "<500ms", label: "p99 API Latency", detail: "Under concurrent load" },
+      { value: "~60%", label: "Fewer Stockouts", detail: "48–72h GenAI reorder signals" },
+      { value: "~40%", label: "Less Downtime", detail: "Circuit breakers & DLQ replay" },
+    ],
     highlights: [
+      "Manages 4M+ requests/week for 100+ active users with a 99.993% success rate (~273 error requests across 4 million requests).",
       "Designed a stateless, event-sourced microservices system processing 1M+ operations/day with independent deploy pipelines.",
       "Added a GenAI forecasting layer surfacing reorder signals 48–72 hours ahead of depletion, reducing stockout incidents by ~60%.",
       "Implemented circuit breakers, retry budgets, and dead-letter queues, cutting downtime ~40% and improving response time ~25%.",
@@ -133,6 +149,13 @@ export const projects = [
     deployUrl: "https://aromapureair.vercel.app",
     viewport: "desktop" as const,
     stack: ["Python", "IoT Telemetry", "SaaS Backend", "Event Processing"],
+    kpis: [
+      { value: "700+", label: "IoT Devices", detail: "Live fleet telemetry & state" },
+      { value: "80+", label: "Enterprise Clients", detail: "Isolated multi-tenant pipelines" },
+      { value: "~98%", label: "Client Retention", detail: "Lifted from ~60% via automation" },
+      { value: "₹3 Cr+", label: "Revenue Retained", detail: "Verified business impact" },
+      { value: "0 Eng Hrs", label: "Client Onboarding", detail: "Self-service tenant provisioning" },
+    ],
     highlights: [
       "Built a backend managing 700+ IoT devices across 80+ enterprise clients — device state, telemetry ingestion, real-time alerting.",
       "Automation workflows lifted client retention from ~60% to ~98%, contributing to ₹3 Cr+ in verified revenue retention.",
@@ -146,6 +169,12 @@ export const projects = [
     deployUrl: "https://app.aromahpureair.com",
     viewport: "mobile" as const,
     stack: ["Mobile Web", "IoT Dashboard", "Real-time Telemetry", "Client Portal"],
+    kpis: [
+      { value: "700+", label: "Devices Monitored", detail: "Real-time mobile visibility" },
+      { value: "80+", label: "Enterprise Teams", detail: "Active field & ops users" },
+      { value: "<2s", label: "Alert Delivery", detail: "Live device telemetry push" },
+      { value: "99.9%", label: "Portal Uptime", detail: "Mobile-first web client" },
+    ],
     highlights: [
       "Client-facing mobile app for monitoring and managing AromaPureAir IoT devices on the go.",
       "Real-time device status, telemetry alerts, and fleet visibility for 80+ enterprise clients.",
@@ -162,6 +191,13 @@ export const projects = [
     subtitle: "Event-Driven Data Capture System",
     viewport: "desktop" as const,
     stack: ["Python", "Redis", "Firestore", "Event Processing", "Schema Validation", "OCR"],
+    kpis: [
+      { value: "<1s", label: "Ingestion Lag", detail: "Reduced from hours to sub-second" },
+      { value: "~40 / sec", label: "Concurrent Writes", detail: "Redis-primary write path" },
+      { value: "0", label: "Data Loss", detail: "Firestore fallback during outages" },
+      { value: "112 Rules", label: "Schema Validation", detail: "Automated data cleaning engine" },
+      { value: "3 Platforms", label: "Integrated Sources", detail: "Unified event capture bus" },
+    ],
     highlights: [
       "Event-driven capture system integrating 3 external platforms, replacing manual data entry.",
       "Cut ingestion lag from hours to under a second with high-throughput async pipelines.",

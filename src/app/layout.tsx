@@ -2,6 +2,7 @@ import { Outfit, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { GlobalShortcuts } from "@/components/GlobalShortcuts";
+import { RagChatbot } from "@/components/RagChatbot";
 import "./globals.css";
 
 const inter = Inter({
@@ -56,6 +57,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased bg-white text-[#202124] font-sans">
         <GlobalShortcuts />
         {children}
+        <RagChatbot />
         <Analytics />
       </body>
     </html>

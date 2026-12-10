@@ -143,6 +143,34 @@ export function ResultDetailPage({ id }: ResultDetailPageProps) {
             </div>
           )}
 
+          {project && "kpis" in project && project.kpis && project.kpis.length > 0 && (
+            <section aria-label="Project KPIs" className="mb-8">
+              <h2 className="text-xs font-medium text-[#5f6368] uppercase tracking-wide mb-3">
+                Production KPIs &amp; Scale
+              </h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                {project.kpis.map((kpi) => (
+                  <div
+                    key={kpi.label}
+                    className="rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-3.5"
+                  >
+                    <div className="text-base sm:text-lg font-semibold text-[#202124]">
+                      {kpi.value}
+                    </div>
+                    <div className="text-xs font-medium text-[#1a73e8] mt-0.5">
+                      {kpi.label}
+                    </div>
+                    {kpi.detail && (
+                      <div className="text-[11px] text-[#5f6368] mt-1 leading-snug">
+                        {kpi.detail}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {project && liveHref && (
             <>
               {"demoCredentials" in project && project.demoCredentials && (
