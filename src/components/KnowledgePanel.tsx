@@ -14,12 +14,15 @@ export function KnowledgePanel({ query }: { query: string }) {
   const q = query ? `?q=${encodeURIComponent(query)}` : "";
 
   return (
-    <div className="border border-outline rounded-lg overflow-hidden google-shadow-1 bg-surface">
-      <div className="bg-surface-variant p-4 border-b border-outline">
+    <div className="border border-[#e8eaed] rounded-[24px] overflow-hidden shadow-[0_1px_2px_rgba(60,64,67,0.06),0_8px_24px_rgba(60,64,67,0.06)] bg-white">
+      <div className="bg-gradient-to-br from-[#f8fbff] to-[#f8f9fa] p-4 border-b border-[#e8eaed]">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h2 className="text-lg text-text-primary">{profile.name}</h2>
-            <p className="text-sm text-text-secondary mt-0.5">{profile.title}</p>
+            <h2 className="text-lg text-[#1f1f1f] font-medium tracking-tight">{profile.name}</h2>
+            <p className="text-sm text-[#444746] mt-0.5">{profile.title}</p>
+            {"designation" in profile && profile.designation && (
+              <p className="text-xs text-[#80868b] mt-0.5">{profile.designation}</p>
+            )}
           </div>
           {profile.openToWork && (
             <span className="shrink-0 text-[10px] font-medium px-2 py-1 rounded-full bg-[#e6f4ea] text-[#137333] border border-[#ceead6]">
@@ -29,7 +32,7 @@ export function KnowledgePanel({ query }: { query: string }) {
         </div>
       </div>
 
-      <nav className="flex border-b border-outline text-xs">
+      <nav className="flex border-b border-[#e8eaed] text-xs">
         {(
           [
             ["overview", "Overview"],

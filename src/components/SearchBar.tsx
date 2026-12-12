@@ -2,9 +2,10 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Clock, Mic, Search, X } from "lucide-react";
+import { Clock, Search, Sparkles, X } from "lucide-react";
 import { getAutocompleteSuggestions } from "@/lib/autocomplete";
 import { addToSearchHistory, getSearchHistory } from "@/lib/search-history";
+import { AiModeBadge } from "@/components/AiModeBadge";
 
 type SearchBarProps = {
   defaultValue?: string;
@@ -26,12 +27,10 @@ export function SearchBar({
   const [history, setHistory] = useState<string[]>([]);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  // Keep input in sync with URL / parent (fixes stale value after back nav)
   useEffect(() => {
     setQuery(defaultValue);
   }, [defaultValue]);
 
-  // Home: always clear when returning to "/"
   useEffect(() => {
     if (variant === "home" && pathname === "/") {
       setQuery("");
@@ -40,7 +39,6 @@ export function SearchBar({
     }
   }, [pathname, variant]);
 
-  // Fix browser back-forward cache restoring an old input value
   useEffect(() => {
     const onPageShow = (event: PageTransitionEvent) => {
       if (event.persisted) {
@@ -66,7 +64,6 @@ export function SearchBar({
 
     if (lucky) {
       if (trimmed) addToSearchHistory(trimmed);
-      // Land on the profile result page (pre-rendered in production)
       router.push("/result/profile-main");
       return;
     }
@@ -79,7 +76,6 @@ export function SearchBar({
     addToSearchHistory(trimmed);
     const href = `/search?q=${encodeURIComponent(trimmed)}`;
 
-    // Same route + new query: replace + refresh so production doesn't keep old results
     if (pathname === "/search") {
       router.replace(href);
       router.refresh();
@@ -88,8 +84,7 @@ export function SearchBar({
     }
   };
 
-  const currentInputValue = () =>
-    inputRef.current?.value ?? query;
+  const currentInputValue = () => inputRef.current?.value ?? query;
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -97,7 +92,6 @@ export function SearchBar({
       pickSuggestion(suggestions[activeIndex]);
       return;
     }
-    // Read from DOM so we never submit a stale React state value
     navigate(currentInputValue());
   };
 
@@ -142,20 +136,20 @@ export function SearchBar({
       ref={wrapRef}
       className={[
         "relative w-full",
-        isHeader ? "flex-1 min-w-0 max-w-[690px]" : "max-w-[584px] mx-auto",
+        isHeader ? "flex-1 min-w-0 max-w-[720px]" : "max-w-[680px] mx-auto",
       ].join(" ")}
     >
       <form onSubmit={onSubmit} role="search">
         <div
           className={[
-            "flex items-center gap-3 bg-white border border-[#dfe1e5] rounded-full px-4 transition-shadow",
-            isHeader ? "h-11" : "h-[46px] sm:h-[50px]",
-            open
-              ? "shadow-[0_2px_8px_1px_rgba(64,60,67,.24)] border-transparent"
-              : "hover:shadow-[0_1px_6px_rgba(32,33,36,.28)] hover:border-transparent",
+            "g-search-shell flex items-center gap-2.5 bg-white rounded-full px-4 transition-all duration-200",
+            isHeader ? "h-12" : "h-[52px] sm:h-[56px]",
+            open || showDropdown
+              ? "g-search-shell-active"
+              : "border border-[#e3e3e3] hover:border-transparent hover:shadow-[0_2px_8px_1px_rgba(64,60,67,.16)]",
           ].join(" ")}
         >
-          <Search size={20} className="shrink-0 text-[#9aa0a6]" aria-hidden />
+          <Search size={18} className="shrink-0 text-[#9aa0a6]" aria-hidden />
           <input
             ref={inputRef}
             type="text"
@@ -174,8 +168,8 @@ export function SearchBar({
             autoFocus={autoFocus}
             autoComplete="off"
             spellCheck={false}
-            placeholder="Search portfolio..."
-            className="flex-1 min-w-0 bg-transparent text-base text-[#202124] outline-none placeholder:text-[#9aa0a6]"
+            placeholder="Ask about AromaPure AI, CommerceOS, RAG, skills..."
+            className="flex-1 min-w-0 bg-transparent text-[16px] text-[#1f1f1f] outline-none placeholder:text-[#9aa0a6]"
             aria-label="Search"
             aria-expanded={showDropdown}
             aria-autocomplete="list"
@@ -191,36 +185,38 @@ export function SearchBar({
                 setActiveIndex(-1);
                 inputRef.current?.focus();
               }}
-              className="p-1 rounded-full hover:bg-[#f1f3f4] text-[#70757a] cursor-pointer"
+              className="p-1.5 rounded-full hover:bg-[#f1f3f4] text-[#70757a] cursor-pointer"
               aria-label="Clear"
             >
-              <X size={18} />
+              <X size={16} />
             </button>
           )}
+          <div className="hidden sm:block h-6 w-px bg-[#e8eaed]" />
           <button
-            type="button"
-            className="p-1 rounded-full hover:bg-[#f1f3f4] text-[#4285f4] hidden sm:flex cursor-pointer"
-            aria-label="Search"
-            onClick={() => navigate(currentInputValue())}
+            type="submit"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#e8f0fe] to-[#f3e8ff] px-3 py-1.5 text-[12px] font-medium text-[#1a73e8] hover:brightness-[0.98] cursor-pointer transition"
+            aria-label="Search in AI Mode"
           >
-            <Mic size={20} />
+            <Sparkles size={13} className="text-[#7b61ff]" />
+            AI Mode
           </button>
         </div>
 
         {!isHeader && (
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
             <button
               type="submit"
-              className="px-5 py-2.5 text-sm text-[#3c4043] bg-[#f8f9fa] border border-transparent rounded hover:border-[#dadce0] hover:shadow-sm cursor-pointer"
+              className="g-btn-soft"
             >
               Portfolio Search
             </button>
             <button
               type="button"
               onClick={() => navigate(currentInputValue(), true)}
-              className="px-5 py-2.5 text-sm text-[#3c4043] bg-[#f8f9fa] border border-transparent rounded hover:border-[#dadce0] hover:shadow-sm cursor-pointer"
+              className="g-btn-soft inline-flex items-center gap-1.5"
             >
-              I&apos;m Feeling Lucky
+              <Sparkles size={14} className="text-[#7b61ff]" />
+              AI Overview
             </button>
           </div>
         )}
@@ -229,12 +225,17 @@ export function SearchBar({
       {showDropdown && (
         <ul
           id="search-suggestions"
-          className="absolute top-full left-0 right-0 mt-1 py-2 bg-white rounded-lg border border-[#dadce0] google-shadow-2 z-50 max-h-72 overflow-y-auto"
+          className="absolute top-[calc(100%+6px)] left-0 right-0 py-3 bg-white rounded-[24px] border border-[#e8eaed] shadow-[0_4px_24px_rgba(60,64,67,0.14)] z-50 max-h-80 overflow-y-auto"
           role="listbox"
         >
           {!query.trim() && history.length > 0 && (
-            <li className="px-4 py-1.5 text-[10px] font-medium uppercase tracking-wide text-[#70757a]">
-              Recent searches
+            <li className="px-5 py-1.5 text-[11px] font-medium text-[#80868b] flex items-center gap-2">
+              Recent
+            </li>
+          )}
+          {query.trim() && (
+            <li className="px-5 pb-2">
+              <AiModeBadge label="AI Mode suggestions" />
             </li>
           )}
           {suggestions.map((s, i) => (
@@ -244,16 +245,16 @@ export function SearchBar({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => pickSuggestion(s)}
                 className={[
-                  "w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors cursor-pointer",
+                  "w-full flex items-center gap-3 px-5 py-2.5 text-[15px] text-left transition-colors cursor-pointer",
                   i === activeIndex
-                    ? "bg-[#e8f0fe] text-[#1a73e8]"
-                    : "text-[#202124] hover:bg-[#f1f3f4]",
+                    ? "bg-[#f0f4ff] text-[#1a73e8]"
+                    : "text-[#1f1f1f] hover:bg-[#f8f9fa]",
                 ].join(" ")}
               >
                 {!query.trim() ? (
-                  <Clock size={14} className="text-[#9aa0a6] shrink-0" />
+                  <Clock size={15} className="text-[#9aa0a6] shrink-0" />
                 ) : (
-                  <Search size={14} className="text-[#9aa0a6] shrink-0" />
+                  <Search size={15} className="text-[#9aa0a6] shrink-0" />
                 )}
                 <span className="truncate">{s}</span>
               </button>
@@ -263,12 +264,12 @@ export function SearchBar({
       )}
 
       {!isHeader && (
-        <p className="mt-4 text-center text-xs text-[#70757a]">
+        <p className="mt-5 text-center text-xs text-[#80868b]">
           Press{" "}
-          <kbd className="px-1.5 py-0.5 rounded border border-[#dadce0] bg-[#f8f9fa] font-mono text-[10px]">
+          <kbd className="px-1.5 py-0.5 rounded-md border border-[#e3e3e3] bg-[#f8f9fa] font-mono text-[10px]">
             /
           </kbd>{" "}
-          to focus search
+          to focus · powered by AI Mode
         </p>
       )}
     </div>

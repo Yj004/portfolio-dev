@@ -48,8 +48,8 @@ export function GoogleLogo({ size = "large", className = "" }: GoogleLogoProps) 
         ))}
       </h1>
       {isLarge && (
-        <p className="mt-4 text-center text-[13px] text-[#5f6368] font-normal tracking-normal font-sans">
-          Portfolio Search
+        <p className="mt-4 text-center text-[13px] text-[#80868b] font-normal tracking-normal font-sans">
+          AI Mode · Portfolio Search
         </p>
       )}
     </div>

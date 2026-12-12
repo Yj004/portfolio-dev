@@ -11,15 +11,15 @@ export function ClientLogos({
 }: ClientLogosProps) {
   return (
     <section aria-label={title} className="w-full">
-      <div className="mb-3">
-        <h2 className="text-sm font-medium text-[#202124]">{title}</h2>
-        {subtitle && <p className="text-xs text-[#5f6368] mt-0.5">{subtitle}</p>}
+      <div className="mb-4">
+        <h2 className="g-section-title">{title}</h2>
+        {subtitle && <p className="g-section-sub">{subtitle}</p>}
       </div>
       <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {clients.map((client) => (
           <li
             key={client.name}
-            className="group flex h-24 flex-col items-center justify-center gap-2 rounded-xl border border-[#dadce0] bg-white p-4 transition-colors hover:border-[#1a73e8]"
+            className="group flex h-24 flex-col items-center justify-center gap-2 g-card p-4"
           >
             {client.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
