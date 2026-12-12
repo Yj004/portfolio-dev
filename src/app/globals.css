@@ -148,3 +148,73 @@ body {
   background: var(--google-blue-light);
   border-color: var(--google-blue);
 }
+
+/* ── Ask Yashjeet AI chatbot ─────────────────────────── */
+.rag-fab {
+  background: linear-gradient(135deg, #1a73e8 0%, #4285f4 45%, #7b61ff 100%);
+  box-shadow:
+    0 10px 30px -8px rgba(26, 115, 232, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rag-fab:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 14px 36px -8px rgba(26, 115, 232, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+.rag-fab-pulse {
+  background: linear-gradient(135deg, #1a73e8, #7b61ff);
+  animation: rag-pulse 2.4s ease-out infinite;
+  z-index: 0;
+}
+
+@keyframes rag-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.rag-chat-panel {
+  position: relative;
+  animation: rag-panel-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rag-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rag-dot {
+  animation: rag-bounce 1.05s ease-in-out infinite;
+}
+
+@keyframes rag-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
