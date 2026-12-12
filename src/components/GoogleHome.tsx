@@ -65,7 +65,6 @@ export function GoogleHome() {
 
   const runSearch = (term: string) => {
     router.push(`/search?q=${encodeURIComponent(term)}`);
-    router.refresh();
   };
 
   return (

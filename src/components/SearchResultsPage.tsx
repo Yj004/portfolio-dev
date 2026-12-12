@@ -77,7 +77,7 @@ export function SearchResultsPage() {
             <GoogleLogo size="small" />
           </Link>
           <SearchBar
-            key={`search-${query}-${tab}`}
+            key="header-search"
             defaultValue={query}
             variant="header"
             autoFocus={false}
@@ -117,7 +117,7 @@ export function SearchResultsPage() {
       </header>
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 flex flex-col lg:flex-row gap-8">
-        <main key={`results-${query}-${tab}`} className="flex-1 min-w-0 max-w-[700px]">
+        <main className="flex-1 min-w-0 max-w-[700px]">
           {didYouMean && didYouMean !== query.toLowerCase().trim() && (
             <p className="text-sm text-[#1f1f1f] mb-4">
               Did you mean:{" "}

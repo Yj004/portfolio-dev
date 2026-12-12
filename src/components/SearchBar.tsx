@@ -1,7 +1,7 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Clock, Search, Sparkles, X } from "lucide-react";
 import { getAutocompleteSuggestions } from "@/lib/autocomplete";
 import { addToSearchHistory, getSearchHistory } from "@/lib/search-history";
@@ -13,43 +13,95 @@ type SearchBarProps = {
   variant?: "home" | "header";
 };
 
-export function SearchBar({
+export function SearchBar(props: SearchBarProps) {
+  return (
+    <Suspense
+      fallback={
+        <div
+          className={[
+            "w-full rounded-full border border-[#e3e3e3] bg-white",
+            props.variant === "header"
+              ? "h-12 max-w-[720px]"
+              : "h-[52px] sm:h-[56px] max-w-[680px] mx-auto",
+          ].join(" ")}
+        />
+      }
+    >
+      <SearchBarInner {...props} />
+    </Suspense>
+  );
+}
+
+function SearchBarInner({
   defaultValue = "",
   autoFocus = false,
   variant = "home",
 }: SearchBarProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const urlQuery = searchParams.get("q") ?? "";
+
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [query, setQuery] = useState(defaultValue);
+  // Prevents stale URL/query from overwriting a brand-new search mid-navigation
+  const pendingNavRef = useRef<string | null>(null);
+
+  const [query, setQuery] = useState(
+    variant === "home" ? "" : defaultValue || urlQuery
+  );
   const [open, setOpen] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  useEffect(() => {
-    setQuery(defaultValue);
-  }, [defaultValue]);
+  // Source of truth for header: URL `q` (falls back to defaultValue on non-search pages)
+  const externalQuery =
+    variant === "header" && pathname === "/search" ? urlQuery : defaultValue;
 
   useEffect(() => {
-    if (variant === "home" && pathname === "/") {
-      setQuery("");
-      setOpen(false);
-      setActiveIndex(-1);
-    }
-  }, [pathname, variant]);
-
-  useEffect(() => {
-    const onPageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) {
-        setQuery(variant === "home" ? "" : defaultValue);
+    if (variant === "home") {
+      if (pathname === "/") {
+        pendingNavRef.current = null;
+        setQuery("");
         setOpen(false);
         setActiveIndex(-1);
       }
+      return;
+    }
+
+    // Still navigating to a new query — ignore stale URL until it catches up
+    if (pendingNavRef.current !== null) {
+      if (externalQuery === pendingNavRef.current) {
+        pendingNavRef.current = null;
+        setQuery(externalQuery);
+      }
+      return;
+    }
+
+    setQuery(externalQuery);
+    setActiveIndex(-1);
+  }, [externalQuery, pathname, variant]);
+
+  // bfcache restore
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      pendingNavRef.current = null;
+      if (variant === "home") {
+        setQuery("");
+      } else {
+        const q =
+          pathname === "/search"
+            ? new URLSearchParams(window.location.search).get("q") ?? ""
+            : defaultValue;
+        setQuery(q);
+      }
+      setOpen(false);
+      setActiveIndex(-1);
     };
     window.addEventListener("pageshow", onPageShow);
     return () => window.removeEventListener("pageshow", onPageShow);
-  }, [defaultValue, variant]);
+  }, [defaultValue, pathname, variant]);
 
   const suggestions = query.trim()
     ? getAutocompleteSuggestions(query)
@@ -64,6 +116,7 @@ export function SearchBar({
 
     if (lucky) {
       if (trimmed) addToSearchHistory(trimmed);
+      pendingNavRef.current = null;
       router.push("/result/profile-main");
       return;
     }
@@ -74,23 +127,29 @@ export function SearchBar({
     }
 
     addToSearchHistory(trimmed);
-    const href = `/search?q=${encodeURIComponent(trimmed)}`;
+    // Optimistic UI — keep showing the new query even if the URL lags
+    pendingNavRef.current = trimmed;
+    setQuery(trimmed);
 
-    if (pathname === "/search") {
-      router.replace(href);
-      router.refresh();
-    } else {
-      router.push(href);
-    }
+    const href = `/search?q=${encodeURIComponent(trimmed)}`;
+    // Always push (keeps back-stack correct). Never refresh — refresh races and
+    // can briefly restore the previous searchParams / remount with old defaultValue.
+    router.push(href);
   };
 
   const currentInputValue = () => inputRef.current?.value ?? query;
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
+    // Only accept a highlighted suggestion when it matches / extends what the
+    // user typed — never silently swap back to an unrelated history item.
     if (activeIndex >= 0 && suggestions[activeIndex]) {
-      pickSuggestion(suggestions[activeIndex]);
-      return;
+      const picked = suggestions[activeIndex];
+      const typed = currentInputValue().trim().toLowerCase();
+      if (!typed || picked.toLowerCase().includes(typed) || typed.includes(picked.toLowerCase())) {
+        pickSuggestion(picked);
+        return;
+      }
     }
     navigate(currentInputValue());
   };
@@ -156,6 +215,8 @@ export function SearchBar({
             name="q"
             value={query}
             onChange={(e) => {
+              // User is editing — cancel any pending URL sync so typing isn't overwritten
+              pendingNavRef.current = null;
               setQuery(e.target.value);
               setOpen(true);
               setActiveIndex(-1);
@@ -180,6 +241,7 @@ export function SearchBar({
             <button
               type="button"
               onClick={() => {
+                pendingNavRef.current = null;
                 setQuery("");
                 setOpen(true);
                 setActiveIndex(-1);
@@ -204,10 +266,7 @@ export function SearchBar({
 
         {!isHeader && (
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <button
-              type="submit"
-              className="g-btn-soft"
-            >
+            <button type="submit" className="g-btn-soft">
               Portfolio Search
             </button>
             <button
